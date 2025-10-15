@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shoply — Minimal Shopping Site</title>
+  <style>
+    /* -------------------------
+       CSS Reset (small)
+       ------------------------- */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f6f7fb;
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+
+    /* -------------------------
+       Layout / Container
+       ------------------------- */
+    .container{
+      max-width:1200px;
+      margin:32px auto;
+      padding:0 20px;
+    }
+
+    /* -------------------------
+       Header
+       ------------------------- */
+    header {
+      background: linear-gradient(90deg,#fff 0%, #fbfdff 100%);
+      border-radius:12px;
+      padding:18px;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo {
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg,#7c3aed,#06b6d4);
+      color:white;
+      font-weight:700;
+      font-size:18px;
+    }
+    nav {
+      margin-left:8px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex:1;
+    }
+    nav a{
+      color:#475569;
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 10px;
+      border-radius:8px;
+      transition:all .18s ease;
+    }
+    nav a:hover{ background: rgba(99,102,241,0.08); color:#312e81; }
+
+    /* -------------------------
+       Search + Cart
+       ------------------------- */
+    .search {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .search input{
+      width:320px;
+      max-width:40vw;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #e6eef8;
+      outline:none;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);
+      transition:box-shadow .12s, border-color .12s;
+    }
+    .search input:focus{
+      border-color:#7c3aed;
+      box-shadow:0 6px 18px rgba(124,58,237,0.08);
+    }
+    .cart {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-left:12px;
+    }
+    .cart-button{
+      position:relative;
+      background:#fff;
+      border:1px solid #e6eef8;
+      padding:8px 12px;
+      border-radius:10px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      cursor:pointer;
+    }
+    .cart-count{
+      position:absolute;
+      top:-6px; right:-6px;
+      background:#ef4444;
+      color:white;
+      font-size:12px;
+      font-weight:700;
+      padding:3px 7px;
+      border-radius:999px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    /* -------------------------
+       Hero
+       ------------------------- */
+    .hero{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:1fr 350px;
+      gap:20px;
+      align-items:center;
+    }
+    .hero-card{
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      padding:28px;
+      border-radius:14px;
+      box-shadow:0 10px 30px rgba(16,24,40,0.06);
+    }
+    .hero h1{
+      margin:0 0 8px 0;
+      font-size:28px;
+      letter-spacing:-0.02em;
+    }
+    .hero p{ margin:0 0 14px 0; color:#475569; }
+
+    .promo {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px;
+      border-radius:10px;
+      background:linear-gradient(90deg,#eef2ff,#fff7ed);
+      border:1px solid rgba(99,102,241,0.06);
+    }
+
+    /* -------------------------
+       Product grid
+       ------------------------- */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-top:24px;
+    }
+    .card{
+      background:#fff;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 8px 24px rgba(16,24,40,0.04);
+      display:flex;
+      flex-direction:column;
+      transition:transform .18s ease, box-shadow .18s;
+    }
+    .card:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(16,24,40,0.08); }
+    .card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      display:block;
+    }
+    .card-body{
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+    .product-title{
+      font-weight:700;
+      font-size:15px;
+      margin:0;
+      color:#0f172a;
+    }
+    .product-desc{
+      font-size:13px;
+      color:#6b7280;
+      margin:0;
+    }
+    .price-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:auto;
+      gap:8px;
+    }
+    .price{
+      font-weight:800;
+      color:#0f766e;
+      font-size:16px;
+    }
+    .btn {
+      border:0;
+      background:#7c3aed;
+      color:white;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      letter-spacing:0.01em;
+      transition:transform .12s ease, box-shadow .12s;
+    }
+    .btn:active{ transform:translateY(1px); }
+    .btn.secondary{
+      background:#fff;
+      border:1px solid #e6eef8;
+      color:#0f172a;
+      font-weight:700;
+    }
+
+    /* -------------------------
+       Empty / Footer
+       ------------------------- */
+    .empty{
+      padding:40px;
+      text-align:center;
+      color:#606f80;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+      border:1px dashed #e6eef8;
+    }
+
+    
+/* Footer */
+.site-footer {
+  background-color: #fafafa;
+  color: #121516;
+  padding: 2rem 1rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 1.5rem;
+}
+
+.footer-col h4 {
+  margin-bottom: 0.8rem;
+  color: #1b0d0d;
+}
+
+.footer-col a {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #090909;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover {
+  color: #c11212;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+
+
+    /* -------------------------
+       Responsive
+       ------------------------- */
+    @media (max-width:1000px){
+      .grid{ grid-template-columns:repeat(3,1fr); }
+      .hero{ grid-template-columns:1fr; }
+    }
+    @media (max-width:700px){
+      .grid{ grid-template-columns:repeat(2,1fr); }
+      .search input{ width:160px; }
+      nav { display:none; }
+      header{ padding:12px; gap:10px; }
+    }
+    @media (max-width:420px){
+      .grid{ grid-template-columns:1fr; }
+      .search input{ display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header role="banner" aria-label="Top header">
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">S</div>
+        <div>
+          <div style="font-weight:800;">Shoply</div>
+          <div style="font-size:12px;color:#0951e1;margin-top:2px;">Everyday essentials</div>
+        </div>
+      </a>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Deals</a>
+        <a href="#">Contact</a>
+      </nav>
+
+      <div class="search" role="search">
+        <input id="searchInput" type="search" placeholder="Search products, e.g. sneakers" aria-label="Search products">
+        <div class="cart" aria-live="polite">
+          <button class="cart-button" id="cartBtn" aria-haspopup="dialog" title="Open cart">
+            🛒 <span style="font-weight:700">Cart</span>
+            <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <h1 id="hero-title">Fresh picks for you</h1>
+        <p>Hand-picked products, great deals, fast delivery. Browse our latest arrivals and trending items.</p>
+
+        <div style="display:flex;gap:10px;">
+          <div class="promo">
+            <div>
+              <div style="font-weight:800">Free Shipping</div>
+              <div style="font-size:13px;color:#d96d15">On orders over ₹499</div>
+            </div>
+            <div style="font-weight:800">🔥 Hot</div>
+          </div>
+          <button class="btn" id="shopAll">Shop All</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="hero-card" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-weight:1000">Filter</div>
+          <label style="font-size:13px;color:#12d980;">
+            <input type="checkbox" class="filter" data-filter="on-sale"> On sale
+          </label>
+          <label style="font-size:13px;color:#105fcd;">
+            <input type="checkbox" class="filter" data-filter="new"> New arrivals
+          </label>
+          <label style="font-size:13px;color:#07e3ee;">
+            <input type="checkbox" class="filter" data-filter="popular"> Popular
+          </label>
+          <div style="margin-top:auto;">
+            <small style="color:#125ad6">Note: This demo does client-side filtering only.</small>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;">
+        <h2 style="margin:0">Products</h2>
+        <div style="color:#c81325;font-size:13px">Showing <span id="shownCount">8</span> items</div>
+      </div>
+
+      <div class="grid" id="productGrid" aria-live="polite">
+        <!-- Product cards: change images and data as needed -->
+        <article class="card" data-tags="new popular">
+          <img src="https://www.thymeclothing.com.au/wp-content/uploads/2023/08/PP3606-8jpg_1152x1664-e1692573857622.webp" alt="Sneakers">
+          <div class="card-body">
+            <h3 class="product-title">Air Runner Sneakers</h3>
+            <p class="product-desc">Lightweight breathable sneakers for daily runs.</p>
+            <div class="price-row">
+              <div>
+                <div class="price">₹2,199</div>
+                <div style="font-size:12px;color:#17ed5b;margin-top:4px;">Free returns • 2 colorways</div>
+              </div>
+              <div>
+                <button class="btn addToCart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="popular on-sale">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.9ZU9yZ1IiPazY1zeSYJw6wHaHa?pid=Api&P=0&h=180" alt="Headphones">
+          <div class="card-body">
+            <h3 class="product-title">Studio Headphones Pro</h3>
+            <p class="product-desc">Comfortable over-ear headphones with deep bass.</p>
+            <div class="price-row">
+              <div>
+                <div class="price">₹3,499 <span style="text-decoration:line-through;color:#9ca3af;font-weight:600;font-size:14px;margin-left:6px;">₹4,999</span></div>
+                <div style="font-size:12px;color:#ef4444;margin-top:4px;">30% off</div>
+              </div>
+              <div>
+                <button class="btn addToCart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="new">
+          <img src="https://img.mensxp.com/media/content/2023/Feb/a-man-wearing-an-overcoat-_63eddad5a6116.jpeg" alt="Backpack">
+          <div class="card-body">
+            <h3 class="product-title">Trail Backpack 25L</h3>
+            <p class="product-desc">Durable, water-resistant pack for everyday commute.</p>
+            <div class="price-row">
+              <div class="price">₹500</div>
+              <div>
+                <button class="btn addToCart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="popular">
+          <img src="https://i.pinimg.com/originals/87/28/3a/87283a60c027a9916149a7f6450cd568.jpg" alt="Watch">
+          <div class="card-body">
+            <h3 class="product-title">Smartwatch X</h3>
+            <p class="product-desc">Fitness tracking, notifications, and 7-day battery.</p>
+            <div class="price-row">
+              <div class="price">₹999</div>
+              <div>
+                <button class="btn addToCart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="on-sale">
+          <img src="https://www.thefashionisto.com/wp-content/uploads/2019/07/Latin-Male-Model-Double-Denim-Style-900x1350.jpg" alt="Jacket">
+          <div class="card-body">
+            <h3 class="product-title">Classic Bomber Jacket</h3>
+            <p class="product-desc">Cozy, lined jacket for cool evenings.</p>
+            <div class="price-row">
+              <div>
+                <div class="price">₹799 <span style="text-decoration:line-through;color:#9ca3af;font-weight:600;font-size:14px;margin-left:6px;">₹2,999</span></div>
+                <div style="font-size:12px;color:#ef4444;margin-top:4px;">Save ₹900</div>
+              </div>
+              <div>
+                <button class="btn addToCart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="popular new">
+          <img src="https://aboutagirl.com/cdn/shop/files/Photo5-10-2023_60549pm_11b7254c-c183-4cf1-aba2-d8796dda380d_1535x2046.jpg?v=1696496274" alt="Mug Set">
+          <div class="card-body">
+            <h3 class="product-title">Ceramic Mug Set</h3>
+            <p class="product-desc">Set of 4 mugs — microwave & dishwasher safe.</p>
+            <div class="price-row">
+              <div class="price">₹899</div>
+              <div>
+                <button class="btn addToCart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="">
+          <img src="https://stelly.com.au/cdn/shop/files/DSC_1815.jpg?height=3460&v=1723542454&width=1780" alt="Sunglasses">
+          <div class="card-body">
+            <h3 class="product-title">Polarized Sunglasses</h3>
+            <p class="product-desc">UV400 protection with anti-scratch coating.</p>
+            <div class="price-row">
+              <div class="price">₹749</div>
+              <div>
+                <button class="btn addToCart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="on-sale">
+          <img src="https://cdn.shopify.com/s/files/1/0182/1471/5470/articles/How-to-Look-Stylish-in-Traditional-Indian-Clothing-Where-to-Buy-the-Best-Fashionable-Ethnic-Wear-for-Women-Online.jpg?v=1671543652" alt="Speaker">
+          <div class="card-body">
+            <h3 class="product-title">Pocket Speaker</h3>
+            <p class="product-desc">Compact, loud and long battery life.</p>
+            <div class="price-row">
+              <div>
+                <div class="price">₹1,099 <span style="text-decoration:line-through;color:#9ca3af;font-weight:600;font-size:14px;margin-left:6px;">₹1,599</span></div>
+                <div style="font-size:12px;color:#ef4444;margin-top:4px;">20% off</div>
+              </div>
+              <div>
+                <button class="btn addToCart">Add</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div class="empty">No more items — this is a demo product list. Replace with your own data or connect to an API.</div>
+      </div>
+    </main>
+
+    <footer>
+        <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Social</h4>
+        <a href="https://facebook.com">Facebook</a>
+        <a href="https://instagram.com">Instagram</a>
+        <a href="https://whatsApp.com">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy;  <span id="year"></span>2025 Shoply · Built with ❤️ — demo only
+    </div>
+   </footer>
+  </div>
+
+  <script>
+    // small interactive behavior: cart count, search and filtering
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const cartCountEl = document.getElementById('cartCount');
+    let cartCount = 0;
+
+    document.querySelectorAll('.addToCart').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        cartCount++;
+        cartCountEl.textContent = cartCount;
+        // small visual feedback
+        btn.textContent = 'Added';
+        btn.classList.add('secondary');
+        setTimeout(()=> {
+          btn.textContent = 'Add';
+          btn.classList.remove('secondary');
+        }, 900);
+      });
+    });
+
+    // Basic search (client-side)
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      filterProducts();
+    });
+
+    // Basic checkbox filters
+    document.querySelectorAll('.filter').forEach(ch=>{
+      ch.addEventListener('change', filterProducts);
+    });
+
+    function filterProducts(){
+      const q = (searchInput.value || '').toLowerCase().trim();
+      const filters = Array.from(document.querySelectorAll('.filter:checked')).map(i=>i.dataset.filter);
+
+      const cards = document.querySelectorAll('#productGrid .card');
+      let shown = 0;
+      cards.forEach(card=>{
+        const title = card.querySelector('.product-title').textContent.toLowerCase();
+        const desc = card.querySelector('.product-desc').textContent.toLowerCase();
+        const tags = (card.dataset.tags || '').split(/\s+/);
+
+        let matchesSearch = q === '' || title.includes(q) || desc.includes(q);
+        let matchesFilters = true;
+        if(filters.length){
+          matchesFilters = filters.every(f => tags.includes(f));
+        }
+
+        if(matchesSearch && matchesFilters){
+          card.style.display = '';
+          shown++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('shownCount').textContent = shown;
+    }
+
+    // initial count
+    document.getElementById('shownCount').textContent = document.querySelectorAll('#productGrid .card').length;
+
+  </script>
+</body>
+</html>
+
+        

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato Clone</title>
+  <style>
+ main
+
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+body {
+  font-family: 'Rubik', sans-serif;
+  color: #333;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Header / Hero */
+.site-header {
+  width: 100%;
+  position: relative;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #33ecf6;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ce2029; /* Zomato-like red */
+}
+
+.nav-menu a {
+  margin: 0 1rem;
+  font-weight: 500;
+}
+
+.header-actions .btn {
+  margin-left: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ce2029;
+  border-radius: 3px;
+}
+
+.header-actions .btn-primary {
+  background-color: #ce2029;
+  color: white;
+}
+
+/* Hero */
+.hero {
+  background: url('https://via.placeholder.com/1920x700') center/cover no-repeat;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 600px;
+}
+
+.hero-content h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.search-form {
+  display: flex;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+}
+
+.search-form button {
+  padding: 0.7rem 1.5rem;
+  border: 1px solid #ce2029;
+  background-color: #ce2029;
+  color: white;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 3rem 1rem;
+}
+
+.feature-card {
+  text-align: center;
+  max-width: 180px;
+}
+
+.feature-card img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1rem;
+}
+
+/* Stats Section */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 3rem 1rem;
+  background-color: #f9f9f9;
+}
+
+.stat-card {
+  text-align: center;
+}
+
+.stat-card h2 {
+  font-size: 2rem;
+  color: #ce2029;
+  margin-bottom: 0.5rem;
+}
+
+/* Download App Section */
+.download-app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  gap: 2rem;
+}
+
+.download-text {
+  max-width: 400px;
+}
+
+.app-links img {
+  max-width: 150px;
+  margin-right: 1rem;
+}
+
+.download-image img {
+  max-width: 300px;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #222;
+  color: #418db6;
+  padding: 2rem 1rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 1.5rem;
+}
+
+.footer-col h4 {
+  margin-bottom: 0.8rem;
+  color: #9fd31a;
+}
+
+.footer-col a {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #e01414;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover {
+  color: #251d1d;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+
+  /* <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" /> */
+  </style>
+</head>
+<body>
+     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="logo">ZomatoClone</div>
+      <nav class="nav-menu">
+        <a href="#">Delivery</a>
+        <a href="#">Dining Out</a>
+        <a href="#">Nightlife</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#" class="btn">Login</a>
+        <a href="#" class="btn btn-primary">Sign Up</a>  
+      </div>
+    </div>
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Find the best restaurants, cafés & delivery around you</h1>
+        <form class="search-form">
+          <input type="text" placeholder="Enter your city or area" />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="features">
+      <div class="feature-card">
+        <img  src="https://png.pngtree.com/png-clipart/20240416/original/pngtree-fresh-steam-momos-png-image_14854718.png" alt="Icon" />
+        <h3>Veg Mode</h3>
+        <p>Only vegetarian restaurants</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://static.vecteezy.com/system/resources/previews/039/113/481/non_2x/ai-generated-momos-isolated-on-background-free-png.png" alt="Icon" />
+        <h3>Collections</h3>
+        <p>Curated lists of restaurants</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://i.pinimg.com/736x/e8/35/ed/e835ed89023c2a6d2d1933321d59efc4.jpg" alt="Icon" />
+        <h3>Offers</h3>
+        <p>Exclusive discounts & deals</p>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h2>300,000+</h2>
+        <p>Restaurants</p>
+      </div>
+      <div class="stat-card">
+        <h2>800+</h2>
+        <p>Cities</p>
+      </div>
+      <div class="stat-card">
+        <h2>3 Billion+</h2>
+        <p>Orders Delivered</p>
+      </div>
+    </section>
+
+    <section class="download-app">
+      <div class="download-text">
+        <h2>Order on mobile, it’s easier</h2>
+        <p>Experience fast & easy online ordering on the app</p>
+        <div class="app-links">
+          <a href="#"><img src="https://via.placeholder.com/150x50" alt="App Store" /></a>
+          <a href="#"><img src="https://via.placeholder.com/150x50" alt="Google Play" /></a>
+        </div>
+      </div>
+      <div class="download-image">
+        <img src="https://via.placeholder.com/300x500" alt="Mobile App" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Social</h4>
+        <a href="https://facebook.com">Facebook</a>
+        <a href="https://instagram.com">Instagram</a>
+        <a href="https://whatsApp.com">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 ZomatoClone. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
